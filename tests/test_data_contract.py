@@ -161,3 +161,29 @@ def test_original_input_is_not_modified(valid_customer_data):
         valid_customer_data,
         original_data
     )
+# ---------------------------------------------------------
+# Test 6: Customer identifier integrity
+# ---------------------------------------------------------
+
+def test_missing_customer_ids_are_rejected(valid_customer_data):
+
+    invalid_data = valid_customer_data.copy()
+    invalid_data.loc[0, "ID"] = pd.NA
+
+    with pytest.raises(
+        ValueError,
+        match="Customer IDs must not contain missing values"
+    ):
+        validate_input_data(invalid_data)
+
+
+def test_duplicate_customer_ids_are_rejected(valid_customer_data):
+
+    invalid_data = valid_customer_data.copy()
+    invalid_data.loc[1, "ID"] = invalid_data.loc[0, "ID"]
+
+    with pytest.raises(
+        ValueError,
+        match="Duplicate customer IDs"
+    ):
+        validate_input_data(invalid_data)

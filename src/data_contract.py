@@ -159,4 +159,16 @@ def validate_input_data(data):
         get_expected_predictor_columns()
     ].copy()
 
+    # Customer identifiers must be present.
+    if validated_data["ID"].isna().any():
+        raise ValueError(
+            "Customer IDs must not contain missing values."
+        )
+
+    # Each customer must appear only once in an upload.
+    if validated_data["ID"].duplicated().any():
+        raise ValueError(
+            "Duplicate customer IDs were detected."
+        )
+
     return validated_data
