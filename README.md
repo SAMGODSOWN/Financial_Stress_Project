@@ -310,13 +310,13 @@ The project includes four automated test modules using pytest.
 
 | Test module | Tests passed |
 |---|---:|
-| Data contract | 12 |
+| Data contract | 14 |
 | Feature engineering | 13 |
-| Prediction engine | 20 |
+| Prediction engine | 30 |
 | Integration | 9 |
-| **Total** | **54** |
+| **Total** | **66** |
 
-**Latest test result: 54 passed, 0 failed.**
+**Latest test result: 66 passed, 0 failed.**
 
 The tests cover input validation, feature calculations, model loading, prediction logic, probability validation, threshold application, customer-record preservation and prediction parity against the saved reference output.
 
@@ -380,6 +380,6 @@ This project demonstrates an end-to-end machine learning workflow for identifyin
 
 It combines customer behaviour analysis, engineered financial indicators, imbalanced classification, model optimisation, interpretability and a reusable prediction application.
 
-The completed workflow is supported by a saved model, documented source modules and 54 passing automated tests.
+The completed workflow is supported by a saved model, documented source modules and 66 passing automated tests.
 
 The solution provides a foundation for further validation, monitoring and responsible deployment in an appropriate financial services environment.
