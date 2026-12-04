@@ -286,9 +286,8 @@ Financial_Stress_Project/
 │
 ├── notebooks/
 │   ├── financial_stress_analysis.ipynb
-│   └── outputs/
-│       └── visualizations/
-│
+│   └── financial_stress_analysis.html
+ │
 ├── outputs/
 │   ├── models/
 │   │   └── final_hist_gradient_boosting_model.joblib
