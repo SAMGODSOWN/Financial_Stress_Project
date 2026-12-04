@@ -272,43 +272,36 @@ Use an authorised CSV file containing the expected raw input schema. The target 
 
 ```text
 Financial_Stress_Project/
-│
-├── app.py
-├── README.md
-├── requirements.txt
-├── .gitignore
-│
-├── data/
-│   └── raw/
-│       ├── Train (1).csv
-│       ├── Test.csv
-│       └── data_dictionary.csv
-│
-├── notebooks/
-│   ├── financial_stress_analysis.ipynb
-│   └── financial_stress_analysis.html
- │
-├── outputs/
-│   ├── models/
-│   │   └── final_hist_gradient_boosting_model.joblib
-│   │
-│   ├── reports/
-│   │   └── final_test_predictions.csv
-│   │
-│   └── visualizations/
-│
-├── src/
-│   ├── __init__.py
-│   ├── data_contract.py
-│   ├── feature_engineering.py
-│   └── prediction.py
-│
-└── tests/
-    ├── __init__.py
-    ├── test_data_contract.py
-    ├── test_feature_engineering.py
-    ├── test_prediction.py
-    └── test_integration.py
+|-- app.py
+|-- README.md
+|-- requirements.txt
+|-- requirements-dev.txt
+|-- .gitignore
+|-- data/
+|   `-- raw/
+|       |-- Train (1).csv
+|       |-- Test.csv
+|       `-- data_dictionary.csv
+|-- notebooks/
+|   |-- financial_stress_analysis.ipynb
+|   `-- financial_stress_analysis.html
+|-- outputs/
+|   |-- models/
+|   |   `-- final_hist_gradient_boosting_model.joblib
+|   |-- reports/
+|   |   `-- final_test_predictions.csv
+|   `-- visualizations/
+|-- src/
+|   |-- __init__.py
+|   |-- data_contract.py
+|   |-- feature_engineering.py
+|   `-- prediction.py
+`-- tests/
+    |-- __init__.py
+    |-- test_data_contract.py
+    |-- test_feature_engineering.py
+    |-- test_prediction.py
+    `-- test_integration.py
 ```
 
 ## 8. Automated Testing
@@ -326,6 +319,14 @@ The project includes four automated test modules using pytest.
 **Latest test result: 54 passed, 0 failed.**
 
 The tests cover input validation, feature calculations, model loading, prediction logic, probability validation, threshold application, customer-record preservation and prediction parity against the saved reference output.
+
+For the complete testing and notebook environment, install the development dependencies:
+
+```bash
+pip install -r requirements-dev.txt
+```
+
+This installs the runtime dependencies as well as pytest, Jupyter, SHAP and the notebook visualisation libraries.
 
 Run the complete test suite from the project root:
 
@@ -356,7 +357,7 @@ For reproducibility, use the authorised original datasets and project dependency
 - Model performance, fairness, data drift and calibration should be monitored if the solution is deployed operationally.
 - Predictions should support responsible review and customer assistance rather than serve as the sole basis for adverse financial decisions.
 
-**Data privacy:** This repository configuration does not exclude the raw training data, raw test data or generated prediction CSV. Before publishing the repository publicly, confirm that you have explicit permission to share customer-level records and individual predictions. A private repository does not replace applicable data protection obligations.
+**Data privacy:** The datasets and generated prediction records included in this repository are shared with authorisation for this project. Their publication does not remove the responsibility to protect customer information. Any future redistribution or operational use must comply with applicable data protection requirements, access controls and responsible data-handling practices.
 
 ## 11. Technologies Used
 
